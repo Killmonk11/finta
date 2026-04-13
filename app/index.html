@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PulseHabits</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero card">
+        <div>
+          <p class="kicker">Habit Intelligence</p>
+          <h1>PulseHabits</h1>
+          <p class="subtitle">
+            Track your habits and get weekly + monthly insights in a delightful,
+            focused UI.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button id="seedDataBtn" class="ghost-btn">Seed Demo Data</button>
+          <button id="exportBtn" class="ghost-btn">Export JSON</button>
+        </div>
+      </header>
+
+      <main class="grid-layout">
+        <section class="card new-habit">
+          <h2>Add Habit</h2>
+          <form id="habitForm">
+            <label>
+              Habit Name
+              <input id="habitName" required maxlength="40" placeholder="Drink Water" />
+            </label>
+            <label>
+              Category
+              <select id="habitCategory">
+                <option>Health</option>
+                <option>Fitness</option>
+                <option>Learning</option>
+                <option>Mindfulness</option>
+                <option>Productivity</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label>
+              Frequency
+              <select id="habitFrequency">
+                <option value="daily">Daily</option>
+                <option value="weekly">Weekly</option>
+              </select>
+            </label>
+            <button type="submit" class="primary-btn">Create Habit</button>
+          </form>
+        </section>
+
+        <section class="card habit-list-card">
+          <div class="section-header">
+            <h2>Your Habits</h2>
+            <span id="habitCount" class="pill">0 habits</span>
+          </div>
+          <div id="habitList" class="habit-list"></div>
+        </section>
+
+        <section class="card metrics-card">
+          <h2>Progress Overview</h2>
+          <div id="metrics" class="metrics"></div>
+          <canvas id="completionChart" height="180"></canvas>
+        </section>
+
+        <section class="card reports-card">
+          <div class="section-header">
+            <h2>Weekly & Monthly Reports</h2>
+            <div class="report-controls">
+              <select id="reportType">
+                <option value="weekly">Weekly</option>
+                <option value="monthly">Monthly</option>
+              </select>
+              <input id="reportDate" type="date" />
+              <button id="generateReportBtn" class="primary-btn">Generate</button>
+            </div>
+          </div>
+          <div id="reportOutput" class="report-output"></div>
+        </section>
+      </main>
+    </div>
+
+    <template id="habitItemTemplate">
+      <article class="habit-item">
+        <div>
+          <h3 class="habit-title"></h3>
+          <p class="habit-meta"></p>
+        </div>
+        <div class="habit-actions">
+          <button class="mark-btn">Mark Today</button>
+          <button class="delete-btn">Delete</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
