@@ -177,3 +177,26 @@ royalty free.
 7. Create a new Pull Request.
 
 ------------------------------------------------------------------------
+
+## Habit Tracker Demo App
+
+This repository now includes a lightweight front-end demo app at `app/`.
+
+### Run locally
+
+Because it is a static app (HTML/CSS/JS), you can run it with any static server:
+
+```bash
+cd app
+python -m http.server 8000
+```
+
+Then open `http://localhost:8000`.
+
+### Features
+
+- Create and track daily/weekly habits.
+- Mark habits complete for today.
+- Visual weekly completion chart.
+- Weekly and monthly reports with automatic insights.
+- Local storage persistence and JSON export.
